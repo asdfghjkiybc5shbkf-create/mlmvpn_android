@@ -32,6 +32,14 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Restore Psiphon Android library
+        run: |
+          mkdir -p app/libs
+          curl -fL --retry 3 "https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-Android-library/v2.0.39/ca/psiphon/psiphontunnel/2.0.39/psiphontunnel-2.0.39.aar" -o app/libs/psiphontunnel-2.0.39.aar
+          echo "e131f63e6c88e61d2cd9a0e5fc503ee4eda3f816  app/libs/psiphontunnel-2.0.39.aar" | sha1sum -c -
+          python3 scripts/repackage-psiphon-aar.py app/libs/psiphontunnel-2.0.39.aar
+          rm app/libs/psiphontunnel-2.0.39.aar
+
       - name: Build debug APK
         run: |
           chmod +x ./gradlew
